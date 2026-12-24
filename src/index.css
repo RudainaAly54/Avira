@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --primary: #344e41;
+  --primary-hover: #185a4b;
+  --on-primary: #ffffff;
+  --bg: #f5f7f4;
+  --surface: #ffffff;
+  --ink: #1c2a25;
+  --muted: #5f6f68;
+  --line: #dbe3de;
+  --ok: #2e8b57;
+  --ok-soft: #e6f4ec;
+  --warn: #c98a0b;
+  --warn-soft: #fbf1dc;
+  --danger: #c0392b;
+  --danger-soft: #fbe9e7;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "Cairo", system-ui, sans-serif;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+::-webkit-scrollbar{
+  width: 8px;
+  background-color: var(--ok);
+}
