@@ -7,7 +7,6 @@ import NotFound from "./pages/NotFound";
 import Placeholder from "./pages/Placeholder"
 import { useI18n } from "./i18n/LanguageContext";
 
-const Register =  lazy(() => import("./pages/Register"))
 const Admin = lazy(() => import("./pages/Admin"))
 
 export default function App() {
@@ -17,7 +16,7 @@ export default function App() {
     <Routes>
       <Route element = {<GuestRoute/>}>
       <Route path="/login" element = {<Login/>}/>
-      <Route path="/register" element = {<Register/>}/>
+      
       </Route>
 
       <Route element={<ProtectedRoute/>}>
