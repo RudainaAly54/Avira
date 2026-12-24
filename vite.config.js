@@ -5,7 +5,17 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { port: 5173 },
+  server: {
+  port: 5173,
+  proxy: {
+    "/api": {
+      target: "https://localhost:7287",
+      changeOrigin: true,
+      secure: false,
+      rewrite: p => p.replace(/^\/api/, "")
+    }
+  }
+},
   build: {
     sourcemap: false,
     rollupOptions: {
