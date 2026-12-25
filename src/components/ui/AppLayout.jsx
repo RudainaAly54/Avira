@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, LogOut } from "lucide-react";
@@ -9,6 +9,7 @@ import { useI18n } from "../../i18n/LanguageContext";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { safeImageUrl } from "../../lib/safe";
 import { asset } from "../../lib/assets";
+import PageSkeleton from "./Skeleton";
 
 const AppLayout = ({ children }) => {
   const { user, isAdmin, logout } = useAuth();
@@ -22,13 +23,14 @@ const AppLayout = ({ children }) => {
 
   const logo = asset(isArabic ? "Logo_ar" : "Logo_en");
 
-  const navItems = [
-    {id: 1,  to: "/", key: "nav.home", end: true },
-    {id: 2,  to: "/barns", key: "nav.barns" },
-    {id: 3,  to: "/alerts", key: "nav.alerts" },
-    {id: 4, to: "/history", key: "nav.history" },
-    ...(isAdmin ? [{id: 5, to: "/admin", key: "nav.admin" }] : []),
-  ];
+  const navItems = isAdmin
+  ? [{ id: 5, to: "/admin", key: "adm.dashboard" }]
+  : [
+      { id: 1, to: "/", key: "nav.home", end: true },
+      { id: 2, to: "/barns", key: "nav.barns" },
+      { id: 3, to: "/alerts", key: "nav.alerts" },
+      { id: 4, to: "/history", key: "nav.history" },
+    ]
 
   return (
     <>
@@ -214,7 +216,11 @@ const AppLayout = ({ children }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          {children ?? <Outlet />}
+          {children ?? 
+          <Suspense fallback={<PageSkeleton/>}>
+            <Outlet />
+          </Suspense>
+          }
         </motion.div>
       </main>
     </>

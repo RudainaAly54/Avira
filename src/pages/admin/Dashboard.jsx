@@ -5,8 +5,15 @@ import { useAsync } from "../../hooks/useAsync"
 import { useI18n } from "../../i18n/LanguageContext"
 import Alert from "../../components/ui/Alert"
 import { Btn, Card, btn } from "../../components/admin/ui"
+import PageSkeleton from "../../components/ui/Skeleton"
 
 const TYPES = ["ESP32", "RGBCamera", "ThermalCamera", "AINode"]
+const SKELETON = [
+    {type: "title"}, 
+    {type: "stats", count: 2}, 
+    {type: "stats", count:5, cols: 5}, 
+    {type: "cards", count: 2}
+]
 
 async function loadOverview() {
   const [allFarms, farmers, devices] = await Promise.all(
@@ -51,7 +58,7 @@ export default function Dashboard() {
   const { t } = useI18n()
   const { data, error, loading, reload } = useAsync(loadOverview)
 
-  if (loading) return <p className="py-10 text-center text-muted">{t("common.loading")}</p>
+  if (loading) return <PageSkeleton layout={SKELETON} />
   if (error) return (
     <div className="space-y-3">
       <Alert>{errorText(error, t)}</Alert>
