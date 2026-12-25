@@ -1,13 +1,12 @@
 import { Link, useSearchParams } from "react-router-dom"
-import { api, errorText } from "../api/clinet"
+import { api } from "../api/clinet"
 import { useAsync } from "../hooks/useAsync"
 import { useI18n } from "../i18n/LanguageContext"
 import { getHomeData, getLatest } from "../data/homeMock"
-import Alert from "../components/ui/Alert"
+import ErrorState from "../components/ui/ErrorState"
 import PageSkeleton from "../components/ui/Skeleton"
 import StatusHero from "../components/home/StatusHero"
 import ReadingRow, { isOut } from "../components/home/ReadingRow"
-import { Btn } from "../components/admin/ui"
 
 const PAGE_SIZE = 1000
 const SKELETON = [
@@ -21,9 +20,9 @@ const ACTIONS = {
 }
 
 const loadLatest = async () => {
-    const get = page => api.get("/iot/reading", {params: {page, pageSize: PAGE_SIZE}}).then(r=> r.data)
+    const get = page => api.get("/iot/readings", {params: {page, pageSize: PAGE_SIZE}}).then(r => r.data)
     let data = await get(1)
-    if(data.totalReadings > PAGE_SIZE) data = await get(Math.ceil(data.totalReadings / PAGE_SIZE))
+    if (data.totalReadings > PAGE_SIZE) data = await get(Math.ceil(data.totalReadings / PAGE_SIZE))
     return getLatest(data.items)
 }
 
@@ -40,12 +39,7 @@ const Home = () => {
     const {data: latest, error, loading, reload} = useAsync(loadLatest)
 
     if (loading) return <PageSkeleton layout={SKELETON} />
-    if(error) return(
-        <div className="space-y-3">
-            <Alert>{errorText(error,t)}</Alert>
-            <Btn onClick= {reload}>{t("adm.retry")}</Btn>
-        </div>
-    )
+    if (error) return <ErrorState error={error} onRetry={reload} />
 
     const data = getHomeData(params.get("demo"), latest)
     const {readings, observation, offline, cameras, sensors, minutes} = data

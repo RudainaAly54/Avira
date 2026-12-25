@@ -6,7 +6,7 @@ export const isOut = ({value, safe, status}) => {
 
 const ReadingRow = ({reading}) => {
 const {t} = useI18n()
-const {key, value, status, scale:[min, max], safe: [low, high]} = reading
+const {key, value, status, last, scale:[min, max], safe: [low, high]} = reading
 const out = isOut(reading)
 const missing = value === null
 const pos = n => `${Math.min(Math.max((n-min)/(max-min), 0), 1) * 100}%`
@@ -18,7 +18,7 @@ const getNote = () => {
         return t(isLow ? "home.low" : "home.high")
     }
     if (out) return t(value > high ? "home.above" : "home.below", {low, high})
-        return low > min ? t("hoome.safeRange", {low, high}) : t("home.max", {high: high.toLocaleString("en-US")})
+        return low > min ? t("home.safeRange", {low, high}) : t("home.max", {high: high.toLocaleString("en-US")})
 }
 
 return (

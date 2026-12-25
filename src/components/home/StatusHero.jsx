@@ -26,7 +26,7 @@ const StatusHero = ({status, updated, title, text, action}) => {
                 <h1 className="text-3xl font-bold md:text-5xl">{title}</h1>
                 <p className="leading-8">{text}</p>
                 {action && (
-                    <Link to= {action.to} className="inline-block rounded border-current px-6 py-3 font-semibold">
+                    <Link to= {action.to} className="inline-block rounded  border border-ok-soft px-3 py-3 font-semibold">
                         {action.label}
                     </Link>
                 )}

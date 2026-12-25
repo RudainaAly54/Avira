@@ -120,5 +120,8 @@ export default {
 "barns.noFarms": "No farms are linked to your account.",
 "barns.noDevices": "No devices yet.",
 "barns.house": "House {n}",
+  "error.title": "We couldn't load your barn readings",
+  "error.text": "This doesn't mean everything is fine. Check on the barn yourself until the readings are back.",
+  "error.code": "Error code",
 
 };
