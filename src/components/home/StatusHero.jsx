@@ -1,17 +1,18 @@
 import { Link } from "react-router-dom";
 
 const TONES = {
-    ok: "bg-primary text-on-primary",
-    chickens: "bg-danger text-on-primary", 
-    env: "bg-warn text-ink", 
-    offline: "bg-muted text-on-primary" 
+    ok: "bg-hero-ok text-on-primary",
+    chickens: "bg-hero-chickens text-on-primary", 
+    env: "bg-hero-env text-on-primary", 
+    offline: "bg-hero-offline text-on-primary",
+    empty: "bg-hero-offline text-on-primary"
 }
 
 const Rings = ({ status }) => (
   <svg viewBox="0 0 100 100" aria-hidden="true" className="hidden size-48 shrink-0 md:block" fill="none" stroke="currentColor">
     {[48, 34, 20].map(r => (
       <circle key={r} cx="50" cy="50" r={r} opacity=".5"
-        strokeDasharray={status === "offline" || (status === "chickens" && r === 48) ? "3 3" : undefined} />
+        strokeDasharray={status === "offline" || status === "empty" || (status === "chickens" && r === 48) ? "3 3" : undefined} />
     ))}
     {status === "env" && <path d="M50 40 60 58H40Z" fill="currentColor" />}
     {(status === "ok" || status === "chickens") && <circle cx="50" cy="50" r="9" fill="currentColor" />}

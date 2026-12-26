@@ -2,10 +2,10 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #344e41;
+  --primary: #243F2E;
   --primary-hover: #185a4b;
   --on-primary: #ffffff;
-  --bg: #f5f7f4;
+  --bg: #fcfbf7;
   --surface: #ffffff;
   --ink: #1c2a25;
   --muted: #5f6f68;
@@ -16,6 +16,15 @@
   --warn-soft: #fbf1dc;
   --danger: #c0392b;
   --danger-soft: #fbe9e7;
+  --hero-ok: #243f2e;
+  --hero-chickens: #793920;
+  --hero-env: #6a5013;
+  --hero-offline: #4a4e3f;
+  --track: #e2dbc8;
+  --safe: #a8b683;
+  --marker: #203229;
+  --alert: #79560d;
+  --alert-soft: #f6eedb;
 }
 
 @theme inline {
@@ -33,6 +42,15 @@
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-hero-ok: var(--hero-ok);
+  --color-hero-chickens: var(--hero-chickens);
+  --color-hero-env: var(--hero-env);
+  --color-hero-offline: var(--hero-offline);
+  --color-track: var(--track);
+  --color-safe: var(--safe);
+  --color-marker: var(--marker);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
   --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
 }
 

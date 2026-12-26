@@ -33,6 +33,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             
             <Route path="/alerts" element={<Placeholder titleKey="nav.alerts" />} />
+            <Route path="/monitoring" element={<Placeholder titleKey="nav.barns" />} />
             <Route path="/history" element={<Placeholder titleKey="nav.history" />} />
             <Route path="/password" element={<ChangePassword />} />
 

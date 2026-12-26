@@ -22,24 +22,24 @@ const getNote = () => {
 }
 
 return (
-   <li className={`grid grid-cols-2 items-center gap-3 border-b border-line px-3 py-6 md:grid-cols-4 ${out ? "bg-warn-soft" : ""}`}>
+   <li className={`grid grid-cols-2 items-center gap-3 border-b border-line px-3 py-6 md:grid-cols-4 ${out ? "bg-alert-soft" : ""}`}>
       <span className="font-semibold">{t(`home.${key}`)}</span>
       <span>
-        <b className="text-4xl">{missing ? "—" : value.toLocaleString("en-US")}</b>{" "}
+        <b className={`text-4xl ${out ? "text-alert" : ""}`}>{missing ? "—" : value.toLocaleString("en-US")}</b>{" "}
         <small>{missing ? t("home.last", { value: last }) : t(`home.unit.${key}`)}</small>
       </span>
       <div dir="ltr" aria-hidden="true"
-        className={`relative h-3 rounded-full ${missing ? "border border-dashed border-muted" : "bg-line"}`}>
+        className={`relative h-3 rounded-full ${missing ? "border border-dashed border-muted" : "bg-track"}`}>
         {!missing && (
           <>
-            <span className="absolute inset-y-0 rounded-full bg-ok/50"
+            <span className="absolute inset-y-0 rounded-full bg-safe"
   style={{ left: pos(low), width: `calc(${pos(high)} - ${pos(low)})` }} />
-           <span className={`absolute -inset-y-1.5 w-1 -translate-x-1/2 ${out ? "bg-warn" : "bg-ink"}`}
+           <span className={`absolute -inset-y-1.5 w-1 -translate-x-1/2 ${out ? "bg-alert" : "bg-marker"}`}
   style={{ left: pos(value) }} />
           </>
         )}
       </div>
-      <span className={`text-sm ${out || missing ? "font-bold" : "text-muted"}`}>{getNote()}</span>
+      <span className={`text-sm ${out ? "font-bold text-alert" : missing ? "font-bold" : "text-muted"}`}>{getNote()}</span>
     </li>
 )
 }
