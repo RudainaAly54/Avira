@@ -1,6 +1,6 @@
 export default {
-  "app.name": "كاك",
-  "app.title": "مراقبة الدواجن",
+  
+  "app.title": " افيرا",
 
   "adm.dashboard": "لوحة التحكم", 
   "adm.farms": "المزارع", "adm.farmCount": "عدد المزارع",

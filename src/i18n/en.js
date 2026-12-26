@@ -1,6 +1,6 @@
 export default {
-  "app.name": "Kak",
-  "app.title": "Poultry Monitoring",
+  
+  "app.title": "Avira",
 
   "adm.dashboard": "Dashboard", "adm.farms": "Farms", "adm.farmCount": "Number of farms",
 "adm.deviceCount": "Active devices", "adm.byType": "Devices by type", "adm.addFarm": "Add farm",
