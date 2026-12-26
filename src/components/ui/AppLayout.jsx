@@ -27,7 +27,7 @@ const AppLayout = ({ children }) => {
   ? [{ id: 5, to: "/admin", key: "adm.dashboard" }]
   : [
       { id: 1, to: "/", key: "nav.home", end: true },
-      { id: 2, to: "/barns", key: "nav.barns" },
+      { id: 2, to: "/monitoring", key: "nav.barns" },
       { id: 3, to: "/alerts", key: "nav.alerts" },
       { id: 4, to: "/history", key: "nav.history" },
     ]

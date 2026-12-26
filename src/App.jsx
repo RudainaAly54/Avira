@@ -9,7 +9,7 @@ import NotFound from "./pages/NotFound"
 import Placeholder from "./pages/Placeholder"
 
 const FarmerHome = lazy(() => import("./pages/Home"))
-const Barns = lazy(() => import("./pages/Barns"))
+
 const ChangePassword = lazy(() => import("./pages/ChangePassword"))
 const Dashboard = lazy(() => import("./pages/admin/Dashboard"))
 const AddFarm = lazy(() => import("./pages/admin/AddFarm"))
@@ -31,7 +31,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/barns" element={<Barns />} />
+            
             <Route path="/alerts" element={<Placeholder titleKey="nav.alerts" />} />
             <Route path="/history" element={<Placeholder titleKey="nav.history" />} />
             <Route path="/password" element={<ChangePassword />} />

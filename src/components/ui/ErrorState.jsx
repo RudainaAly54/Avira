@@ -29,9 +29,7 @@ const ErrorState = ({ error, onRetry }) => {
               className="inline-flex items-center gap-2 rounded-md bg-[#faf9f5] px-6 py-3 font-bold text-[#1f2d24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               <RotateCw size={18} aria-hidden="true" />{t("adm.retry")}
             </button>
-            <Link to="/barns" className="rounded-md border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">
-              {t("home.showDevices")}
-            </Link>
+           
           </div>
           {status && <p className="text-xs opacity-60">{t("error.code")}: <bdi dir="ltr">{status}</bdi></p>}
         </div>
