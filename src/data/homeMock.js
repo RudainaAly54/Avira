@@ -50,8 +50,8 @@ export const getDemoData = demo => {
     if (demo === "empty") return {minutes: null, readings: [], offline: [], observation: null, cameras: 0, sensors: 0}
 
     const readings = [
-        make("temp", demo === "env" ? 35 : demo === "offline" ? null : 27),
-        make("humidity", 62),
+        make("temp", demo === "env" ? 33.5 : 27.5),
+        make("humidity", demo === "env" ? 82 : demo === "offline" ? null : 62),
         make("nh3", 8),
         make("co2", 1800)
     ].map(r => ({...r, last: "-"}))
@@ -61,7 +61,7 @@ export const getDemoData = demo => {
         readings,
         offline: readings.filter(r => r.value === null).map(r => r.key),
         observation: {camera: 2, isNew: demo === "chickens"},
-        cameras: 4,
+        cameras: demo === "offline" ? 3 : 4,
         sensors: demo === "offline" ? 3 : 4
     }
 }
@@ -73,12 +73,9 @@ const STATES = ["ok", "env", "chickens", "offline"]
 export const getRandomDemo = previous => {
     const others = STATES.filter(s => s !== previous)
     const state = others[between(0, others.length - 1)]
-    const temp = state === "env"
-        ? (Math.random() < 0.5 ? between(18, 22) : between(32, 38))
-        : between(25, 29)
     const values = {
-        temp: state === "offline" ? null : temp,
-        humidity: between(52, 68),
+        temp: state === "env" ? between(32, 38) : between(25, 29),
+        humidity: state === "offline" ? null : state === "env" ? between(75, 85) : between(52, 68),
         nh3: between(4, 18),
         co2: between(900, 2800)
     }

@@ -54,6 +54,8 @@ const useRandomDemo = active => {
     return active ? data : null
 }
 
+const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1)
+
 const Home = () => {
     const {t} = useI18n()
     const [params] = useSearchParams()
@@ -71,16 +73,35 @@ const Home = () => {
     const status = getStatus(data, isOut)
     // cameras without sensors needs its own wording
     const copy = status === "empty" && cameras ? "nosensors" : status
-    const list = readings.filter(isOut).map(r => t(`home.${r.key}`)).join(t("home.and"))
+    const list = readings.filter(isOut).map(r => t(`home.short.${r.key}`)).join(t("home.and"))
     const action = ACTIONS[status]
+
+    // the full design wording mentions cameras, gases and the flock, which only the sample data has
+    const sample = observation !== null
+    const out = readings.filter(isOut)
+    const parts = out.map((r, i) => t(`home.part.${i ? "next" : "first"}.${r.key}`, {
+        value: r.value,
+        limit: r.value > r.safe[1] ? r.safe[1] : r.safe[0]
+    })).join(t("home.partJoin"))
+
+    const titleKey = status === "env" ? `env.${out.length > 1 ? "many" : "one"}` : copy
+    let textKey = copy
+    const sensorList = offline.map(d => t(`home.sensor.${d}`)).join(t("home.and"))
+    if (sample && ["ok", "env", "offline"].includes(status)) textKey = `${status}.sample`
+    else if (status === "offline") textKey = `offline.${offline.length > 1 ? "many" : "one"}`
+
+    const updated = () => {
+        if (minutes === null) return t("home.noReadings")
+        const form = minutes === 0 ? "now" : minutes === 1 ? "one" : minutes === 2 ? "two" : minutes <= 10 ? "few" : "many"
+        return t(`home.updated.${form}`, {n: minutes})
+    }
 
     return (
         <div className="space-y-10 py-4">
-      {random && <p className="text-sm font-bold">{t("home.demoBadge")}</p>}
       <StatusHero status={status}
-        updated={minutes === null ? t("home.noReadings") : t("home.updated", { n: minutes })}
-        title={t(`home.title.${copy}`, { list })}
-        text={t(`home.text.${copy}`, { list })}
+        updated={updated()}
+        title={capitalize(t(`home.title.${titleKey}`, { list }))}
+        text={capitalize(t(`home.text.${textKey}`, { list: status === "offline" ? sensorList : list, parts, n: observation?.camera }))}
         action={action && { to: action[0], label: t(action[1]) }} />
 
       {status !== "empty" && <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">

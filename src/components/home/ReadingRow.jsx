@@ -34,7 +34,7 @@ return (
           <>
             <span className="absolute inset-y-0 rounded-full bg-safe"
   style={{ left: pos(low), width: `calc(${pos(high)} - ${pos(low)})` }} />
-           <span className={`absolute -inset-y-1.5 w-1 -translate-x-1/2 ${out ? "bg-alert" : "bg-marker"}`}
+           <span className={`absolute -inset-y-1.5 w-1 -translate-x-1/2 rounded-xl ${out ? "bg-alert" : "bg-marker"}`}
   style={{ left: pos(value) }} />
           </>
         )}
